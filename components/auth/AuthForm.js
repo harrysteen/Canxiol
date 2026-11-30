@@ -24,7 +24,6 @@ const EMPTY = {
   confirm: '',
   workplace: '',
   registrationNumber: '',
-  website: '', // hidden anti-bot field
   phone: '',
   city: '',
   privatePractice: '',
@@ -90,6 +89,7 @@ export default function AuthForm({ mode, role }) {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [requestSent, setRequestSent] = useState(false);
+  const [emailSent, setEmailSent] = useState(false);
   // Registration by request (psychiatrists): no password on this form
   const isRequest = isSignup && Boolean(r.requestAccess);
 
@@ -134,27 +134,27 @@ export default function AuthForm({ mode, role }) {
       };
       // 1. Save it for the team page (if this fails, the team email still carries everything)
       let requestId = '';
-      if (!values.website) {
-        try {
-          const ref = await addDoc(collection(firestore(), 'registrationRequests'), {
-            ...request,
-            createdAt: serverTimestamp(),
-          });
-          requestId = ref.id;
-        } catch (err) {
-          console.error('Could not save the registration request', err);
-        }
+      try {
+        const ref = await addDoc(collection(firestore(), 'registrationRequests'), {
+          ...request,
+          createdAt: serverTimestamp(),
+        });
+        requestId = ref.id;
+      } catch (err) {
+        console.error('Could not save the registration request', err);
       }
       // 2. Email the team + the thank-you to the psychiatrist
       try {
         const res = await fetch('/api/psychiatrist-registration', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ ...request, requestId, website: values.website }),
+          body: JSON.stringify({ ...request, requestId }),
         });
         if (!res.ok) throw new Error(String(res.status));
+        setEmailSent(true);
         setRequestSent(true);
       } catch {
+        setEmailSent(false);
         setError(
           requestId
             ? 'Your details were received, but we couldn’t send the confirmation email. Our team will still contact you.'
@@ -283,7 +283,11 @@ export default function AuthForm({ mode, role }) {
                 </p>
                 {error && <p className="cx-auth-error" role="alert">{error}</p>}
                 <p className="cx-authp-thanks-meta">
-                  A confirmation has been sent to <strong>{values.email.trim()}</strong>.{' '}
+                  {emailSent && (
+                    <>
+                      A confirmation has been sent to <strong>{values.email.trim()}</strong>.{' '}
+                    </>
+                  )}
                   <Link href="/">Back to the home page</Link>
                 </p>
               </div>
@@ -339,19 +343,6 @@ export default function AuthForm({ mode, role }) {
                       onChange={set}
                       placeholder="Re-enter your password"
                       autoComplete="new-password"
-                    />
-                  )}
-                  {isRequest && (
-                    // Anti-bot field: hidden from people, often filled in by bots
-                    <input
-                      type="text"
-                      name="website"
-                      tabIndex={-1}
-                      autoComplete="off"
-                      aria-hidden="true"
-                      className="cx-auth-hp"
-                      value={values.website}
-                      onChange={set}
                     />
                   )}
                   <label className="cx-auth-field">

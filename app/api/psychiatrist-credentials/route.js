@@ -1,4 +1,4 @@
-import { clean, escapeHtml, isEmail, letterHtml, mailConfigured, safeName, siteUrl, transporter, teamInbox } from '../../../lib/mailer';
+import { clean, escapeHtml, isEmail, letterHtml, mailConfigured, safeName, siteUrl, sendMail, teamInbox } from '../../../lib/mailer';
 
 // Emails a psychiatrist their new login (sent from /team/registrations).
 // Only Leiutis team members may use it: the caller's Firebase ID token must belong to a user
@@ -53,7 +53,7 @@ export async function POST(request) {
   const loginUrl = `${siteUrl(request)}/psychiatrist/login`;
 
   try {
-    await transporter().sendMail({
+    await sendMail({
       from: { name: 'Canxiol', address: process.env.SMTP_USER },
       to: email,
       replyTo: teamInbox(),

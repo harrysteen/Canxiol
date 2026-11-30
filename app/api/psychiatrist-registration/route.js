@@ -7,7 +7,7 @@ import {
   siteUrl,
   tableHtml,
   teamInbox,
-  transporter,
+  sendMail,
 } from '../../../lib/mailer';
 
 // Psychiatrist registration request (the "Register" form at /psychiatrist/signup).
@@ -16,14 +16,14 @@ import {
 // The request itself is saved in Firestore by the browser (registrationRequests); the team
 // creates the login on /team/registrations after cross-verifying.
 
-// Light abuse guard: a few requests per address per 10 minutes (per server instance)
+// Light abuse guard: up to 10 requests per address per 10 minutes (per server instance)
 const hits = new Map();
 function tooMany(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
   recent.push(now);
   hits.set(ip, recent);
-  return recent.length > 5;
+  return recent.length > 10;
 }
 
 export async function POST(request) {
@@ -38,9 +38,6 @@ export async function POST(request) {
   } catch {
     return Response.json({ ok: false, error: 'Invalid request' }, { status: 400 });
   }
-
-  // Hidden "website" field: people never fill it, bots usually do
-  if (clean(body.website)) return Response.json({ ok: true });
 
   const d = {
     name: clean(body.name, 120),
@@ -77,12 +74,11 @@ export async function POST(request) {
     ['Submitted (IST)', submittedAt],
   ];
 
-  const mail = transporter();
   const from = { name: 'Canxiol', address: process.env.SMTP_USER };
 
   try {
     // 1. Team
-    await mail.sendMail({
+    await sendMail({
       from: { name: `${safeName(d.name)} (via Canxiol website)`, address: process.env.SMTP_USER },
       to: teamInbox(),
       replyTo: d.email,
@@ -102,7 +98,7 @@ export async function POST(request) {
     });
 
     // 2. Psychiatrist
-    await mail.sendMail({
+    await sendMail({
       from,
       to: d.email,
       replyTo: teamInbox(),

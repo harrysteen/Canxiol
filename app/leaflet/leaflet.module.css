@@ -23,12 +23,28 @@
   height: auto;
 }
 
-.tagline {
-  margin-top: 10px;
-  font-size: 11px;
-  letter-spacing: 2.4px;
-  text-transform: uppercase;
-  color: #6b5a75;
+/* "Canxiol is a psychiatrist-prescribed product only" — under the logo */
+.rx {
+  margin: 14px 0 0;
+  padding: 7px 14px;
+  background: #471D41;
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  line-height: 1.4;
+}
+
+.heal {
+  margin: 14px 0 0;
+  font-size: 18px;
+  font-weight: 300;
+  color: #5b4a66;
+}
+
+.heal strong {
+  font-weight: 600;
+  color: #471D41;
 }
 
 .title {
@@ -76,12 +92,6 @@
   background: #471D41;
   border-color: #471D41;
   color: #fff;
-}
-
-.foot {
-  margin: 26px 0 0;
-  font-size: 13px;
-  color: #6b5a75;
 }
 
 @media (max-width: 340px) {

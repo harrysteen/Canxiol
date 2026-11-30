@@ -3,11 +3,11 @@ import { PSY_DOWNLOADS } from '../../components/psychiatrists/psyLinks';
 import styles from './leaflet.module.css';
 
 // Opened by the QR code in the "Download Official Document" pop-up (public/images/pil-qr.svg
-// → https://canxiol.com/leaflet). The visitor picks a language and the leaflet PDF opens.
+// → https://canxiol.com/leaflet). The visitor picks a language and the package insert PDF opens.
 // Stays open while canxiol.com shows the coming-soon page (see middleware.js).
 export const metadata = {
-  title: 'Prescribing Information Leaflet | Canxiol',
-  description: 'Choose a language to open the Canxiol Prescribing Information Leaflet (PDF).',
+  title: 'Package Insert | Canxiol',
+  description: 'Choose a language to open the Canxiol package insert (PDF).',
 };
 
 export default function LeafletPage() {
@@ -24,10 +24,13 @@ export default function LeafletPage() {
           priority
           className={styles.logo}
         />
-        <span className={styles.tagline}>Care. Knowledge. Connection.</span>
+        <p className={styles.rx}>Canxiol is a psychiatrist-prescribed product only</p>
+        <p className={styles.heal}>
+          <strong>Heal</strong> The Way You <strong>Feel</strong>
+        </p>
 
-        <h1 className={styles.title}>Prescribing Information Leaflet</h1>
-        <p className={styles.text}>Choose your language to open the leaflet (PDF).</p>
+        <h1 className={styles.title}>Package Insert</h1>
+        <p className={styles.text}>Choose your language to open the package insert (PDF).</p>
 
         <ul className={styles.langs}>
           {languages.map(([lang, href]) => (
@@ -41,8 +44,6 @@ export default function LeafletPage() {
             </li>
           ))}
         </ul>
-
-        <p className={styles.foot}>Patient access requires no login.</p>
       </div>
     </main>
   );
