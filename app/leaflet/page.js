@@ -24,13 +24,13 @@ export default function LeafletPage() {
           priority
           className={styles.logo}
         />
-        <p className={styles.rx}>Canxiol is a psychiatrist-prescribed product only</p>
+        <p className={styles.rx}>Canxiol is a psychiatrist-only prescription product</p>
         <p className={styles.heal}>
           <strong>Heal</strong> The Way You <strong>Feel</strong>
         </p>
 
         <h1 className={styles.title}>Package Insert</h1>
-        <p className={styles.text}>Choose your language to open the package insert (PDF).</p>
+        <p className={styles.text}>Choose your language to open the leaflet (PDF).</p>
 
         <ul className={styles.langs}>
           {languages.map(([lang, href]) => (
@@ -44,6 +44,8 @@ export default function LeafletPage() {
             </li>
           ))}
         </ul>
+
+        <p className={styles.foot}>Patient access requires no login</p>
       </div>
     </main>
   );
