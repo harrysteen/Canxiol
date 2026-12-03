@@ -11735,9 +11735,11 @@ a.cx-pil-lang:focus-visible {
 }
 
 .cx-psy-pubs-h {
-  font-size: 22px;
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: 18px;
   font-weight: 600;
-  color: #3f1238;
+  letter-spacing: -0.36px;
+  color: #2a0d3a;
   margin: 0 0 16px;
 }
 
@@ -11749,7 +11751,10 @@ a.cx-pil-lang:focus-visible {
   gap: 16px;
 }
 
+/* Same type sizes as the evidence boxes above (label 13px, body 15px, button = .cx-psy-btn-dark) */
 .cx-psy-pub {
+  display: flex;
+  flex-direction: column;
   background: #ffffff;
   border: 1px solid #ebe4ec;
   padding: 20px 22px;
@@ -11757,19 +11762,20 @@ a.cx-pil-lang:focus-visible {
 
 .cx-psy-pub-type {
   display: block;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.5px;
+  line-height: 1.5;
   text-transform: uppercase;
-  color: #1c8a8f;
+  color: #2a0d3a;
   margin-bottom: 8px;
 }
 
 .cx-psy-pub-cite {
-  font-size: 15.5px;
-  line-height: 1.65;
+  font-size: 15px;
+  line-height: 1.6;
   color: #3d2f47;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
 .cx-psy-pub-cite a {
@@ -11778,17 +11784,18 @@ a.cx-pil-lang:focus-visible {
 }
 
 .cx-psy-pub-btn {
+  align-self: flex-end;
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 18px;
+  gap: 12px;
+  padding: 14px 22px;
+  border-radius: 2px;
   background: #3f1238;
   color: #ffffff;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.8px;
   text-decoration: none;
-  transition: background 0.2s ease;
 }
 
 .cx-psy-pub-btn:hover {
@@ -11798,5 +11805,5 @@ a.cx-pil-lang:focus-visible {
 
 @media (max-width: 575.98px) {
   .cx-psy-pub { padding: 16px; }
-  .cx-psy-pub-btn { width: 100%; justify-content: center; }
+  .cx-psy-pub-btn { align-self: stretch; justify-content: center; }
 }
