@@ -11726,3 +11726,77 @@ a.cx-pil-lang:focus-visible {
   display: grid;
   gap: 16px;
 }
+
+/* For Psychiatrists → clinical trial: Research Publications */
+.cx-psy-pubs {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid #e6e0e8;
+}
+
+.cx-psy-pubs-h {
+  font-size: 22px;
+  font-weight: 600;
+  color: #3f1238;
+  margin: 0 0 16px;
+}
+
+.cx-psy-pubs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.cx-psy-pub {
+  background: #ffffff;
+  border: 1px solid #ebe4ec;
+  padding: 20px 22px;
+}
+
+.cx-psy-pub-type {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #1c8a8f;
+  margin-bottom: 8px;
+}
+
+.cx-psy-pub-cite {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #3d2f47;
+  margin: 0 0 14px;
+}
+
+.cx-psy-pub-cite a {
+  color: #1c8a8f;
+  word-break: break-all;
+}
+
+.cx-psy-pub-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 18px;
+  background: #3f1238;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.cx-psy-pub-btn:hover {
+  background: #2c0c27;
+  color: #ffffff;
+}
+
+@media (max-width: 575.98px) {
+  .cx-psy-pub { padding: 16px; }
+  .cx-psy-pub-btn { width: 100%; justify-content: center; }
+}

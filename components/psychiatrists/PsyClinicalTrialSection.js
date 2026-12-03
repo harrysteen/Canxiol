@@ -1,5 +1,4 @@
 import PsyBarChart, { PsyChartLegend } from './PsyBarChart';
-import { PSY_DOWNLOADS } from './psyLinks';
 
 const stats = [
   { value: '178', label: 'PARTICIPANTS' },
@@ -8,16 +7,35 @@ const stats = [
   { value: 'Jan–Dec 2023', label: 'TRIAL DURATION' },
 ];
 
+const PUBLICATIONS = [
+  {
+    type: 'Original Research Article — 2024',
+    authors: 'Gundugurti, P.R., Banda, N., Yadlapalli, S.S.R., Narala, A., Thatikonda, R., Kocherlakota, C. and Kothapalli, K.S.D.',
+    year: 2024,
+    title:
+      'Evaluation of the efficacy, safety, and pharmacokinetics of nanodispersible cannabidiol oral solution (150 mg/mL) versus placebo in mild to moderate anxiety subjects: A double blind multicenter randomized clinical trial',
+    volume: 97,
+    article: 104073,
+    doi: '10.1016/j.ajp.2024.104073',
+    pdf: '/pdfs/Gundugurti.) Phase III.pdf',
+  },
+  {
+    type: 'Letter to the Editor — 2026',
+    authors: 'Gundugurti, P.R., Komaravalli, P.L., Chatterjee, A., Byregowda, B.H., Kocherlakota, C. and Kothapalli, K.S.D.',
+    year: 2026,
+    title:
+      'Nanodispersible cannabidiol (150 mg/mL) for generalized anxiety disorder: Comparative emerging clinical evidence with first-line anxiolytics and mechanistic insights from network pharmacology and pharmacogenomics',
+    volume: 125,
+    article: 105182,
+    doi: '10.1016/j.ajp.2026.105182',
+    pdf: '/pdfs/LOE.pdf',
+  },
+];
+
 const chart = (baseC, visitC, baseP, visitP) => [
   { label: 'Cannabidiol', baseline: baseC, visit9: visitC },
   { label: 'Placebo', baseline: baseP, visit9: visitP },
 ];
-
-const DownloadIcon = () => (
-  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M7 1.75V9.75M7 9.75L3.75 6.5M7 9.75L10.25 6.5M2 12.25H12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
 
 export default function PsyClinicalTrialSection() {
   return (
@@ -141,20 +159,29 @@ export default function PsyClinicalTrialSection() {
             </div>
           </div>
 
-          <p className="cx-psy-evidence-cite">
-            Gundugurti PR, Banda N, Yadlapalli SS, Narala A, Thatikonda R, Kocherlakota C,
-            Kothapalli KSD. <em>Asian J Psychiatry</em> 2024;97:104073;{' '}
-            <a href="https://doi.org/10.1016/j.ajp.2024.104073" target="_blank" rel="noopener noreferrer">
-              https://doi.org/10.1016/j.ajp.2024.104073
-            </a>.
-          </p>
-        </div>
-
-        <div className="cx-psy-trial-download">
-          <a href={PSY_DOWNLOADS.clinicalPoster} className="cx-psy-btn-dark" target="_blank" rel="noopener noreferrer" download="Canxiol Clinical Trial Poster.pdf">
-            <span>DOWNLOAD CLINICAL POSTER (PDF)</span>
-            <DownloadIcon />
-          </a>
+          {/* Research publications (PDFs in public/pdfs) */}
+          <div className="cx-psy-pubs">
+            <h3 className="cx-psy-pubs-h">Research Publications</h3>
+            <ol className="cx-psy-pubs-list">
+              {PUBLICATIONS.map((p) => (
+                <li key={p.doi} className="cx-psy-pub">
+                  <span className="cx-psy-pub-type">{p.type}</span>
+                  <p className="cx-psy-pub-cite">
+                    {p.authors} ({p.year}) ‘{p.title}’, <em>Asian Journal of Psychiatry</em>, {p.volume}, {p.article}.{' '}
+                    <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer">
+                      https://doi.org/{p.doi}
+                    </a>
+                  </p>
+                  <a href={encodeURI(p.pdf)} className="cx-psy-pub-btn" target="_blank" rel="noopener noreferrer">
+                    <span>VIEW PUBLICATION (PDF)</span>
+                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M3 11 11 3M11 3H4.5M11 3v6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>
