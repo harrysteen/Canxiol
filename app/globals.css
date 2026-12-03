@@ -11735,12 +11735,8 @@ a.cx-pil-lang:focus-visible {
 }
 
 .cx-psy-pubs-h {
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  letter-spacing: -0.36px;
-  color: #2a0d3a;
-  margin: 0 0 16px;
+  /* Size and style come from .cx-psy-h2 (same as "Clinical Trial Data.") */
+  margin: 0 0 20px;
 }
 
 .cx-psy-pubs-list {
@@ -11783,27 +11779,31 @@ a.cx-pil-lang:focus-visible {
   word-break: break-all;
 }
 
-.cx-psy-pub-btn {
-  align-self: flex-end;
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  padding: 14px 22px;
-  border-radius: 2px;
-  background: #3f1238;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.8px;
-  text-decoration: none;
+/* PDF icons, right-aligned under the reference */
+.cx-psy-pub-files {
+  display: flex;
+  justify-content: flex-end;
+  gap: 24px;
 }
 
-.cx-psy-pub-btn:hover {
-  background: #2c0c27;
-  color: #ffffff;
+.cx-psy-pub-file {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: #3f1238;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.cx-psy-pub-file:hover {
+  color: #1c8a8f;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 575.98px) {
   .cx-psy-pub { padding: 16px; }
-  .cx-psy-pub-btn { align-self: stretch; justify-content: center; }
+  .cx-psy-pub-files { gap: 20px; }
 }

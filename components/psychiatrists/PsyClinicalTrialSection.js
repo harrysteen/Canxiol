@@ -17,7 +17,7 @@ const PUBLICATIONS = [
     volume: 97,
     article: 104073,
     doi: '10.1016/j.ajp.2024.104073',
-    pdf: '/pdfs/Gundugurti.) Phase III.pdf',
+    pdfs: [{ label: 'Full article', href: '/pdfs/Gundugurti.) Phase III.pdf' }],
   },
   {
     type: 'Letter to the Editor — 2026',
@@ -28,9 +28,24 @@ const PUBLICATIONS = [
     volume: 125,
     article: 105182,
     doi: '10.1016/j.ajp.2026.105182',
-    pdf: '/pdfs/LOE.pdf',
+    pdfs: [
+      { label: 'Letter', href: '/pdfs/LOE.pdf' },
+      { label: 'Supplementary', href: '/pdfs/LOE-supplementary-material.pdf' },
+    ],
   },
 ];
+
+// PDF file icon (page with folded corner + "PDF" tag)
+function PdfIcon() {
+  return (
+    <svg width="40" height="48" viewBox="0 0 40 48" fill="none" aria-hidden="true">
+      <path d="M4 2h22l10 10v32a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Z" fill="#fff" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M26 2v8a2 2 0 0 0 2 2h8" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
+      <rect x="0" y="24" width="30" height="14" rx="2" fill="#c62828" />
+      <text x="15" y="34.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontSize="10" fontWeight="700" fill="#fff">PDF</text>
+    </svg>
+  );
+}
 
 const chart = (baseC, visitC, baseP, visitP) => [
   { label: 'Cannabidiol', baseline: baseC, visit9: visitC },
@@ -161,7 +176,7 @@ export default function PsyClinicalTrialSection() {
 
           {/* Research publications (PDFs in public/pdfs) */}
           <div className="cx-psy-pubs">
-            <h3 className="cx-psy-pubs-h">Research Publications</h3>
+            <h2 className="cx-psy-h2 cx-psy-pubs-h">Research Publications.</h2>
             <ol className="cx-psy-pubs-list">
               {PUBLICATIONS.map((p) => (
                 <li key={p.doi} className="cx-psy-pub">
@@ -172,12 +187,22 @@ export default function PsyClinicalTrialSection() {
                       https://doi.org/{p.doi}
                     </a>
                   </p>
-                  <a href={encodeURI(p.pdf)} className="cx-psy-pub-btn" target="_blank" rel="noopener noreferrer">
-                    <span>VIEW PUBLICATION (PDF)</span>
-                    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                      <path d="M3 11 11 3M11 3H4.5M11 3v6.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
+                  <div className="cx-psy-pub-files">
+                    {p.pdfs.map((f) => (
+                      <a
+                        key={f.href}
+                        href={encodeURI(f.href)}
+                        className="cx-psy-pub-file"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${f.label} (PDF) – opens in a new tab`}
+                        title={`${f.label} (PDF)`}
+                      >
+                        <PdfIcon />
+                        <span>{f.label}</span>
+                      </a>
+                    ))}
+                  </div>
                 </li>
               ))}
             </ol>
