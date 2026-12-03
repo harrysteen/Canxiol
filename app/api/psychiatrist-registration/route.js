@@ -16,14 +16,15 @@ import {
 // The request itself is saved in Firestore by the browser (registrationRequests); the team
 // creates the login on /team/registrations after cross-verifying.
 
-// Light abuse guard: up to 10 requests per address per 10 minutes (per server instance)
+// Light abuse guard: up to 100 requests per address per 10 minutes (per server instance).
+// Kept high on purpose: at a conference many doctors share one venue Wi-Fi (one address).
 const hits = new Map();
 function tooMany(ip) {
   const now = Date.now();
   const recent = (hits.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
   recent.push(now);
   hits.set(ip, recent);
-  return recent.length > 10;
+  return recent.length > 100;
 }
 
 export async function POST(request) {
