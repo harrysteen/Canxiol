@@ -1885,18 +1885,39 @@ button {
   }
 }
 
-/* Home hero — sized to its content on every screen, so there's no empty band above the
-   text or between the buttons and the photo. The photo (home-hero-therapist-trim.png,
-   3352×1610, transparent top removed) keeps its shape via aspect-ratio and sits right
-   on the teal banner. */
+/* Home hero — fills the screen: hero + teal banner = one screen height (100svh, so phone
+   browser bars don't hide the banner). It can still grow on very short screens, so nothing
+   is ever cut off. Navbar heights: 81px desktop · 65px tablet · 59px phone; the banner's
+   height is published by CanxiolNoticeBar as --cx-infobar-h.
+   The photo (home-hero-therapist-trim.png, 3352×1610, transparent top removed) keeps its
+   shape via aspect-ratio and always sits on the teal banner; the text is centred vertically. */
 .cx-hero-wrapper.cx-hero-wrapper--home {
   height: auto;
-  min-height: 0;
+  min-height: calc(100vh - 81px - var(--cx-infobar-h, 53px));
+  min-height: calc(100svh - 81px - var(--cx-infobar-h, 53px));
 }
 
 .cx-hero-wrapper--home .cx-hero-main {
-  flex: 0 0 auto;
-  padding-top: clamp(40px, 7vh, 96px);
+  flex: 1 1 auto;
+  align-items: stretch;
+  padding-top: clamp(24px, 4vh, 56px);
+}
+
+/* Container → row → columns stretch to the full hero height */
+.cx-hero-wrapper--home .cx-hero-main .container {
+  display: flex;
+  flex-direction: column;
+  height: auto;
+}
+
+.cx-hero-wrapper--home .cx-hero-main .row {
+  flex: 1 1 auto;
+  height: auto;
+  align-items: stretch !important;
+}
+
+.cx-hero-left.cx-hero-left--home {
+  justify-content: center;
 }
 
 .cx-img-wrapper.cx-img-wrapper--home {
@@ -1907,27 +1928,47 @@ button {
 }
 
 @media (min-width: 992px) {
-  /* Text bottom lines up near the photo's floor */
   .cx-hero-left.cx-hero-left--home {
     transform: none;
-    padding-bottom: clamp(24px, 5vh, 64px);
+    padding-bottom: clamp(24px, 4vh, 48px);
+  }
+
+  /* Photo sits on the hero floor */
+  .cx-hero-wrapper--home .cx-hero-img-col {
+    height: auto;
+    align-items: flex-end !important;
   }
 }
 
 @media (max-width: 991.98px) {
-  .cx-hero-wrapper--home .cx-hero-main {
-    padding-top: 32px;
+  .cx-hero-wrapper.cx-hero-wrapper--home {
+    min-height: calc(100vh - 65px - var(--cx-infobar-h, 49px));
+    min-height: calc(100svh - 65px - var(--cx-infobar-h, 49px));
   }
 
+  .cx-hero-wrapper--home .cx-hero-main {
+    padding-top: 28px;
+  }
+
+  /* Text block takes the space above the photo and is centred in it */
   .cx-hero-wrapper--home .cx-hero-main .row {
     --cx-gutter-y: 0;
+    flex-direction: column;
+    flex-wrap: nowrap;
   }
 
-  /* Photo runs edge to edge under the buttons */
+  .cx-hero-left.cx-hero-left--home {
+    flex: 1 0 auto;
+    justify-content: center;
+    padding-bottom: 24px;
+  }
+
+  /* Photo runs edge to edge, on the teal banner */
   .cx-hero-wrapper--home .cx-hero-img-col {
     flex: 0 0 auto;
+    height: auto;
     justify-content: flex-start !important;
-    margin-top: 28px !important;
+    margin-top: 0 !important;
   }
 
   .cx-img-wrapper.cx-img-wrapper--home {
@@ -1942,11 +1983,12 @@ button {
 @media (max-width: 767.98px) {
   .cx-hero-wrapper.cx-hero-wrapper--home {
     height: auto;
-    min-height: 0;
+    min-height: calc(100vh - 59px - var(--cx-infobar-h, 62px));
+    min-height: calc(100svh - 59px - var(--cx-infobar-h, 62px));
   }
 
   .cx-hero-wrapper--home .cx-hero-main {
-    padding-top: 24px;
+    padding-top: 20px;
   }
 }
 
