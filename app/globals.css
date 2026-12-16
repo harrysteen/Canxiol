@@ -1972,10 +1972,12 @@ button {
   }
 
   .cx-img-wrapper.cx-img-wrapper--home {
-    width: 100vw;
+    /* The column centres it; the 16px margin keeps the left-hand callouts off the screen
+       edge while the right side still meets the edge */
+    width: calc(100vw - 16px);
     max-width: none;
     flex-shrink: 0;
-    margin: 0 0 0 calc(50% - 50vw);
+    margin: 0 -8px 0 8px;
     transform: none;
   }
 }
@@ -4493,13 +4495,13 @@ button {
 .cx-psy-admin-img {
   position: relative;
   width: 100%;
-  /* Matches the packs image (2058 x 1177) */
-  aspect-ratio: 2058 / 1177;
+  /* Matches the consulting-room photo (4096 x 2731) */
+  aspect-ratio: 4096 / 2731;
   overflow: hidden;
 }
 
 .cx-psy-admin-img img {
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .cx-psy-admin-figure figcaption {
@@ -6140,7 +6142,8 @@ button {
   font-weight: 600;
   line-height: 0.6;
   color: #FFFFFF;
-  /* Sits at the left edge of the container, the quote text indented beside it */
+  /* Sits directly above the first letter of the quote */
+  grid-column: 2;
   justify-self: start;
 }
 
@@ -6152,6 +6155,7 @@ button {
   color: #FFFFFF;
   max-width: 680px;
   margin: 24px 0 0;
+  grid-column: 2;
 }
 
 /* Narrower screens: lines flow as normal text, balanced so no single word is left on its own line */
@@ -6295,6 +6299,11 @@ button {
 
   .cx-anx-quote-band-inner {
     grid-template-columns: 1fr;
+  }
+
+  .cx-anx-quote-mark,
+  .cx-anx-quote-text {
+    grid-column: 1;
   }
 
   .cx-anx-quote-mark {
@@ -8247,23 +8256,34 @@ button {
 .cx-cxp-how-card {
   background: #FFFFFF;
   border: 1px solid #E6DCE3;
-  padding: 18px 16px 24px;
+  padding: 20px 18px 24px;
   min-height: 140px;
 }
 
 .cx-cxp-how-num {
+  display: block;
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 1.4px;
   text-transform: uppercase;
-  color: #68635F;
+  color: #1C8A8F;
+}
+
+/* Short title above each step's instructions */
+.cx-cxp-how-title {
+  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #3F1238;
+  margin: 12px 0 10px;
 }
 
 .cx-cxp-how-text {
   font-family: var(--font-dm-sans), 'DM Sans', sans-serif;
   font-size: 14px;
   line-height: 1.7;
-  color: #68635F;
+  color: #3d2f47;
   margin: 0;
 }
 
@@ -11362,19 +11382,17 @@ a.cx-media-link:hover {
   }
 }
 
-/* How to take Canxiol: seven text steps (step 5 is long, so it gets a double column) */
+/* How to take Canxiol: seven steps on two rows of four — steps 1-4, then step 5 (long, so it
+   spans two columns), 6 and 7 */
 .cx-cxp-how-card .cx-cxp-how-num {
   display: block;
-  margin-bottom: 14px;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 992px) {
   .cx-cxp-how-steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 2fr) repeat(2, minmax(0, 1fr));
+    gap: 20px;
   }
-}
 
-@media (min-width: 992px) and (max-width: 1199.98px) {
   .cx-cxp-how-card.is-wide {
     grid-column: span 2;
   }
@@ -11806,4 +11824,62 @@ a.cx-pil-lang:focus-visible {
 @media (max-width: 575.98px) {
   .cx-psy-pub { padding: 16px; }
   .cx-psy-pub-files { gap: 20px; }
+}
+
+/* Home page: disclaimer and sources above the footer, sitting close to the section above */
+.cx-anx-notes-section--home {
+  padding-top: 8px;
+}
+
+.cx-anx-notes-section--home .cx-anx-when-notes {
+  margin-top: 0;
+}
+
+/* Portal hero (bottle in hand with evidence callouts): the arm comes in from the right edge of
+   the screen. The frame runs past the container to the screen's right edge (same bleed as the
+   home hero) and the picture is pinned to its bottom-right corner, so the cut end of the arm
+   sits exactly on the screen edge. The whole picture always stays in view (contain). */
+.cx-img-wrapper--pro img {
+  object-position: bottom right !important;
+}
+
+@media (min-width: 992px) {
+  .cx-img-wrapper.cx-img-wrapper--pro {
+    width: calc(100% + var(--cx-hero-bleed));
+    max-width: none;
+    margin-right: calc(-1 * var(--cx-hero-bleed));
+  }
+}
+
+/* Phones and tablets: full screen width, arm still entering from the right edge */
+@media (max-width: 991.98px) {
+  .cx-img-wrapper.cx-img-wrapper--pro {
+    /* The column centres it; the 16px margin keeps the left-hand callouts off the screen
+       edge while the right side still meets the edge */
+    width: calc(100vw - 16px);
+    max-width: none;
+    flex-shrink: 0;
+    margin: 0 -8px 0 8px;
+  }
+}
+
+/* For Psychiatrists, How to Administer: seven steps on two rows of four; step 5 (long) spans
+   two columns */
+@media (min-width: 992px) {
+  .cx-psy-steps {
+    gap: 20px;
+  }
+
+  .cx-psy-step.is-wide {
+    grid-column: span 2;
+  }
+}
+
+.cx-psy-steps .cx-psy-step p {
+  font-size: 15px;
+}
+
+/* Canxiol page: "When Canxiol is prescribed by Psychiatrist" wraps into even lines */
+.cx-cxp-when-h2 {
+  text-wrap: balance;
 }

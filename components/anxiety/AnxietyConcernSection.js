@@ -27,7 +27,7 @@ export default function AnxietyConcernSection() {
             <p className="cx-anx-concern-p">
               These conditions are among the most common mental health disorders across the
               lifespan, affecting children and adults. Women are ~1.7x more likely than men
-              to have an anxiety disorder. (The Lancet Psychiatry 2020)
+              to have an anxiety disorder.
             </p>
             <blockquote className="cx-anx-concern-quote">
               Anxiety becomes a health concern when it is excessive, persistent, difficult to

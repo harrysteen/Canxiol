@@ -113,7 +113,7 @@ export default function CanxiolSmallStepSection() {
       section('Questions to ask:', QUESTIONS);
       line('It can help to bring a friend or relative to take notes.');
       y += 6;
-      line('Everyday preparation ideas, not medical advice. Adapted from NIMH, "Tips for Talking With a Health Care Provider About Your Mental Health" (2022).', { size: 9, gap: 4.5 });
+      line('Everyday preparation ideas, not medical advice. Adapted from NIMH, "Tips for Talking With a Health Care Provider About Your Mental Health".', { size: 9, gap: 4.5 });
 
       pdf.save('my-appointment-note.pdf');
     } finally {
@@ -282,8 +282,7 @@ export default function CanxiolSmallStepSection() {
           <div className="cx-step-foot">
             {tab === 'skill' && <p className="cx-step-disclaimer">Everyday ideas, not medical advice.</p>}
             <p className="cx-step-cite">
-              NIMH. (2022). <em>Tips for Talking With a Health Care Provider About Your Mental Health</em>{' '}
-              (NIH Publication No. 22-MH-8094).{' '}
+              NIMH. <em>Tips for Talking With a Health Care Provider About Your Mental Health</em>.{' '}
               <a
                 href="https://www.nimh.nih.gov/health/publications/tips-for-talking-with-your-health-care-provider"
                 target="_blank"

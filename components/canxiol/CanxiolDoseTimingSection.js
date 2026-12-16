@@ -1,7 +1,7 @@
 import Image from 'next/image';
 
 const paragraphs = [
-  'Canxiol® should be administered at the dose prescribed by your psychiatrist.',
+  'Canxiol® should be administered at the dose prescribed by psychiatrist.',
   'Administer the dose at consistent time with respect to meals preferably 30 minutes after food.',
   'It is recommended to use a calibrated measuring dropper provided along with the pack to measure and deliver the prescribed dose accurately. A household teaspoon or tablespoon is not an adequate measuring device.',
   'Measure the prescribed dose of Canxiol® into the calibrated dropper and add the measured dose to about 150 mL of water. Stir rapidly for at least 10 seconds using a spoon or stirrer and immediately administer the dose orally.',
@@ -12,11 +12,11 @@ export default function CanxiolDoseTimingSection() {
     <section id="dose-timing" className="cx-cxp-dose">
       <div className="container">
         <h2 className="cx-cxp-dose-h2">
-          When should you take Canxiol<sup>®</sup>?
+          When patient should take Canxiol<sup>®</sup>?
         </h2>
         <p className="cx-cxp-dose-sub">
-          Take your prescribed dose at a consistent time in relation to meals, preferably 30
-          minutes after food.
+          Patient should take prescribed dose at a consistent time in relation to meals,
+          preferably 30 minutes after food.
         </p>
 
         <div className="row cx-cxp-dose-row">

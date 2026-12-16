@@ -14,8 +14,8 @@ export default function CanxiolWhatIsSection() {
           <div className="col-12 col-lg-6">
             <div className="cx-cxp-whatis-img">
               <Image
-                src="/images/what  is canxiol new.png"
-                alt="Canxiol 28 mL bottle with its packaging"
+                src="/images/what-is-canxiol-prescription.jpg"
+                alt="Canxiol 14 mL bottle and its box on a desk while a doctor writes a prescription"
                 fill
                 sizes="(max-width: 991px) 100vw, 50vw"
               />
@@ -28,9 +28,10 @@ export default function CanxiolWhatIsSection() {
               Canxiol<sup>®</sup> is an oral solution containing cannabidiol 150 mg/mL.
             </h3>
             <p className="cx-cxp-whatis-p">
-              Canxiol<sup>®</sup> is a prescription oral solution containing cannabidiol 150 mg/mL.
-              If your psychiatrist has prescribed Canxiol<sup>®</sup>, this page helps you
-              understand your medicine, how to take it and where to find important information.
+              Canxiol<sup>®</sup> is a prescription oral solution containing cannabidiol 150 mg/mL
+              to be prescribed by Psychiatrist. If a psychiatrist has prescribed
+              Canxiol<sup>®</sup>, this page helps you understand the medicine, how patient has to
+              take it and other important information.
             </p>
             <Link href="/contact" className="cx-btn-discover cx-cxp-whatis-btn">
               <span>CONNECT WITH US</span>

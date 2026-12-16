@@ -35,8 +35,7 @@ export default function CanxiolWhenSection() {
       <div className="container">
         <div className="cx-cxp-when-head">
           <h2 className="cx-cxp-when-h2">
-            When should you<br />
-            take Canxiol<sup>®</sup>?
+            When Canxiol is prescribed by Psychiatrist
           </h2>
           <p className="cx-cxp-when-intro">
             Anxiety can affect different parts of everyday life. Canxiol may be prescribed as

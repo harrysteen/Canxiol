@@ -13,16 +13,17 @@ export default function AnxietyQuoteBand({ children, lines = children ? null : D
   return (
     <section className="cx-anx-quote-band">
       <div className="container cx-anx-quote-band-inner">
-        <span className="cx-anx-quote-mark" aria-hidden="true">&ldquo;</span>
+        {/* Opening quote mark sits right before the first word: “A person… */}
         <blockquote className="cx-anx-quote-text">
           {lines
             ? lines.map((line, i) => (
                 <span key={line} className="cx-anx-quote-line">
+                  {i === 0 && '\u201C'}
                   {line}
                   {i < lines.length - 1 ? ' ' : ''}
                 </span>
               ))
-            : children}
+            : <>{'\u201C'}{children}</>}
         </blockquote>
       </div>
     </section>

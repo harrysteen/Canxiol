@@ -1,12 +1,8 @@
 import Image from 'next/image';
 import { PSY_IMAGES } from './psyImages';
+// Same seven steps as the How to take Canxiol section on the Canxiol page
+import { ADMINISTRATION_STEPS } from '../canxiol/CanxiolHowToTakeSection';
 
-const steps = [
-  { title: 'Prescribed dose', desc: 'Verify the exact dose as directed by Psychiatrist to be administered 30 mins post meal.' },
-  { title: 'Measure with calibrated dropper', desc: 'Use only the enclosed calibrated measuring dropper supplied with the pack to draw the accurate volume.' },
-  { title: 'Add & stir rapidly', desc: 'Add to approx 150ml water and stir rapidly with a spoon or stirrer for at least 10 seconds.' },
-  { title: 'Administer orally', desc: 'After stirring, immediately consume the entire contents orally.' },
-];
 
 export default function PsyAdministerSection() {
   return (
@@ -37,7 +33,7 @@ export default function PsyAdministerSection() {
               <div className="cx-psy-admin-img">
                 <Image
                   src={PSY_IMAGES.administer}
-                  alt="Canxiol 14 mL and 28 mL packs with their bottles"
+                  alt="A man talking with a therapist who holds an open notebook, in a calm consulting room"
                   fill
                   sizes="(max-width: 991px) 100vw, 50vw"
                 />
@@ -50,11 +46,11 @@ export default function PsyAdministerSection() {
         </div>
 
         <div className="cx-psy-steps">
-          {steps.map((step, i) => (
-            <div key={step.title} className="cx-psy-step">
-              <span className="cx-psy-teal-label">STEP {String(i + 1).padStart(2, '0')}</span>
+          {ADMINISTRATION_STEPS.map((step) => (
+            <div key={step.num} className={`cx-psy-step ${step.wide ? 'is-wide' : ''}`.trim()}>
+              <span className="cx-psy-teal-label">STEP {step.num}</span>
               <h3 className="cx-psy-step-title">{step.title}</h3>
-              <p>{step.desc}</p>
+              <p>{step.text}</p>
             </div>
           ))}
         </div>

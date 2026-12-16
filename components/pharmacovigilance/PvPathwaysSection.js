@@ -92,7 +92,12 @@ export default function PvPathwaysSection({ showPsychiatrist = false }) {
                 Indian Pharmacopoeia Commission (IPC).
               </p>
               <div className="cx-pv-adr-actions">
-                <a href={PV_LINKS.adrForm} className="cx-pv-btn cx-pv-btn-teal" download>
+                <a
+                  href={PV_LINKS.adrForm}
+                  className="cx-pv-btn cx-pv-btn-teal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
                   <span>Download ADR reporting form</span>
                   <ArrowUpRight />
                 </a>

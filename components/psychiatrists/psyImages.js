@@ -7,7 +7,9 @@ export const PSY_IMAGES = {
   logoLeiutis: '/images/leiutis logo.png',
   logoBiophore: '/images/biophore logo.png',
   logoZenara: '/images/zenara logo.png',
-  administer: '/images/for psyrtist section2.png',
+  // Same photo as the "Making a sensible health decision" section (Anxiety → Treatment)
+  administer: '/images/What happens when anxiety goes untreated.jpg',
   // Web-sized copy of 'banner3.png' (the original is an 8 MB print file)
-  banner: '/images/psy-canxiol-banner3.jpg',
+  // Web-sized copy of Img2.jpg (the 23400 x 11400 original is far too large to serve)
+  banner: '/images/psy-canxiol-banner-2026.jpg',
 };

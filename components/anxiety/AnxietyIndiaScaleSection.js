@@ -1,13 +1,13 @@
 const stats = [
   {
     value: '22.3 m',
-    title: 'Total population (Anxiety)',
-    desc: 'Indian adults live with mild-to-moderate anxiety (NMHS 2015–16 and WHO, 2025 estimate).',
+    title: 'Total population',
+    desc: 'Indian adults live with mild-to-moderate anxiety.',
   },
   {
     value: '10.6%',
     title: 'Mental morbidity',
-    desc: 'Current mental morbidity across all conditions sits at 10.6% of the adult population (NMHS 2015–16, weighted estimate).',
+    desc: 'Current mental morbidity across all conditions sits at 10.6% of the adult population.',
   },
   {
     value: '16%',
@@ -17,12 +17,12 @@ const stats = [
   {
     value: '84%',
     title: 'Suffer silently',
-    desc: 'The treatment gap of 84% is the widest recorded for any psychiatric condition in the national survey (NMHS, 2016).',
+    desc: 'The treatment gap of 84% is the widest recorded for any psychiatric condition in the national survey.',
   },
   {
     value: '123.5%',
     title: 'Increasing prevalence',
-    desc: 'Anxiety disorder prevalence in India rose 123.5% between 1990 and 2023, from 2,591.9 to 5,792.8 cases per lakh population (Global Burden of Disease Study 2023, The Lancet, May 2026).',
+    desc: 'Anxiety disorder prevalence in India rose 123.5% between 1990 and 2023, from 2,591.9 to 5,792.8 cases per lakh population.',
   },
   {
     value: '~2591 → ~5792',

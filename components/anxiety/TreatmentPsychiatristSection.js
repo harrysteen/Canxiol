@@ -2,7 +2,8 @@ import Image from 'next/image';
 import AnxietyNotes from './AnxietyNotes';
 import PharmacistCanxiolBanner from './PharmacistCanxiolBanner';
 
-const VISIT_IMAGE = '/images/MAKING A SENSIBLE HEALTH DECISION.jpg';
+// Same photo as the home page "What happens when anxiety goes untreated" section
+const VISIT_IMAGE = '/images/What happens when anxiety goes untreated.jpg';
 
 export default function TreatmentPsychiatristSection() {
   return (
@@ -29,7 +30,7 @@ export default function TreatmentPsychiatristSection() {
             <div className="cx-treat-visit-img">
               <Image
                 src={VISIT_IMAGE}
-                alt="A young woman talking with a psychiatrist who takes notes on a clipboard"
+                alt="A man talking with a therapist who holds an open notebook, in a calm consulting room"
                 fill
                 sizes="(max-width: 991px) 100vw, 50vw"
               />

@@ -2,35 +2,43 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { PSY_DOWNLOADS } from '../psychiatrists/psyLinks';
 
-// Administration steps (text as supplied by Leiutis). `wide`: the long step gets a double column.
-const steps = [
+// Administration steps (text as supplied by Leiutis, each with a short title). `wide`: the long step gets a double column.
+// Also used on the For Psychiatrists page (How to Administer Canxiol)
+export const ADMINISTRATION_STEPS = [
   {
     num: '01',
+    title: 'Open the bottle',
     text: 'Remove the child-resistant cap on the bottle by pushing the cap down whilst turning the cap anticlockwise.',
   },
   {
     num: '02',
+    title: 'Measure the dose',
     text: 'Insert the tip of the dropper fully into the bottle. With the dropper in place, withdraw the required dose of CANXIOL®. Use a dry dropper each time you take CANXIOL®.',
   },
   {
     num: '03',
+    title: 'Check the measured dose',
     text: 'When you have measured the appropriate dose of CANXIOL®, carefully remove the dropper from the bottle.',
   },
   {
     num: '04',
+    title: 'Prepare the water',
     text: 'Take about 150 mL of drinking water into a glass.',
   },
   {
     num: '05',
+    title: 'Add the dose to water',
     wide: true,
     text: 'Place the tip of the dropper into water and add CANXIOL® into the water. Mix well. Do not touch the tip of the dropper into water. In instance, if the tip of the dropper touches the water, squeeze the dropper & wipe the dropper with a clean absorbent tissue paper/ cloth and place the dropper back into the bottle. Screw dropper back on the bottle tightly by turning the dropper to the right (clockwise) and store at labelled storage conditions. Store at a temperature not exceeding 30ºC.',
   },
   {
     num: '06',
+    title: 'Stir the mixture',
     text: 'Stir rapidly for at least 10 seconds using a spoon or stirrer. Upon stirring it forms a nano-dispersible solution of Cannabidiol for oral administration.',
   },
   {
     num: '07',
+    title: 'Take the mixture',
     text: 'Take the medication immediately after addition of CANXIOL® to water.',
   },
 ];
@@ -46,9 +54,10 @@ export default function CanxiolHowToTakeSection() {
         <p className="cx-cxp-how-sub">Follow the dose prescribed by your psychiatrist.</p>
 
         <ol className="cx-cxp-how-steps">
-          {steps.map((step) => (
+          {ADMINISTRATION_STEPS.map((step) => (
             <li key={step.num} className={`cx-cxp-how-card ${step.wide ? 'is-wide' : ''}`.trim()}>
               <span className="cx-cxp-how-num">Step {step.num}</span>
+              <h3 className="cx-cxp-how-title">{step.title}</h3>
               <p className="cx-cxp-how-text">{step.text}</p>
             </li>
           ))}

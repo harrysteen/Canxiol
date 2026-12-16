@@ -12,15 +12,15 @@ const cards = [
     newTab: true, // PDF: open in a new tab
   },
   {
-    title: 'Questions About Your Medicine',
-    text: 'Speak with your psychiatrist or healthcare professional if you have questions about your dose, treatment or anything you experience.',
+    title: 'Questions About Medicine',
+    text: 'Patient should speak with the psychiatrist, if they have questions about dose, treatment or anything other clarification.',
     icon: '/images/Questions About Your Medicine.png',
     cta: 'Get support',
     href: '/contact',
   },
   {
     title: 'Report a Side Effect',
-    text: 'If you think you have experienced a side effect, speak with your healthcare professional or use the appropriate reporting channel.',
+    text: 'If you observe that patient has experienced a side effect, ask them to speak to their psychiatrist or report a side effect.',
     icon: '/images/Report a Side Effect.png',
     cta: 'Report a side effect',
     href: '/pharmacovigilance',
