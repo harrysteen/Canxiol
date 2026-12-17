@@ -11826,7 +11826,8 @@ a.cx-pil-lang:focus-visible {
   .cx-psy-pub-files { gap: 20px; }
 }
 
-/* Home page: disclaimer and sources above the footer, sitting close to the section above */
+/* Home page and portal home: disclaimer and sources above the footer, sitting close to the
+   section above */
 .cx-anx-notes-section--home {
   padding-top: 8px;
 }
