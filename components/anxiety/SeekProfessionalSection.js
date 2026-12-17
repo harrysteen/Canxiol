@@ -1,7 +1,8 @@
 import Image from 'next/image';
 
 // TODO: swap for the doctor-consultation photo once it is added to /public/images
-const CONSULT_IMAGE = '/images/when to you seek profisinel.jpg';
+// Web-sized copy of focus-hands-mature-female-psychologist-making-notes-document.jpg
+const CONSULT_IMAGE = '/images/when-to-seek-professional-help.jpg';
 
 export default function SeekProfessionalSection() {
   return (
@@ -45,7 +46,7 @@ export default function SeekProfessionalSection() {
             <div className="cx-seek-pro-img">
               <Image
                 src={CONSULT_IMAGE}
-                alt="Three generations of a family playing with a child and a ball on the living-room floor"
+                alt="A psychologist taking notes on a clipboard while a man talks with her in a quiet consulting room"
                 fill
                 sizes="(max-width: 991px) 100vw, 50vw"
               />

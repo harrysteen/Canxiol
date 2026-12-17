@@ -23,11 +23,11 @@ export default function CanxiolPageHero({
       {/* Soft ambient vignette */}
       <div className="cx-hero-vignette" />
 
-      {/* Bottle on an open palm — the hand runs off the right edge of the viewport */}
+      {/* Bottle on an open palm with evidence callouts — the arm runs off the right edge of the viewport */}
       <div className="cx-cxp-hero-img">
         <Image
-          src="/images/hand-image-cutout.png"
-          alt="Canxiol 28 mL bottle resting on an open palm"
+          src="/images/hero-bottle-hand-evidence.png"
+          alt="Canxiol 28 mL bottle resting on an open palm, with its clinical evidence (multi-centre Phase III RCT in the Indian population), emerging research in AUD and pharmacokinetic profile"
           fill
           priority
           sizes="(max-width: 991px) 100vw, 55vw"

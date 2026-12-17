@@ -7893,7 +7893,7 @@ button {
 
 .cx-cxp-hero-img img {
   object-fit: contain;
-  object-position: right center;
+  object-position: right bottom;
 }
 
 @media (max-width: 991.98px) {
@@ -11833,34 +11833,6 @@ a.cx-pil-lang:focus-visible {
 
 .cx-anx-notes-section--home .cx-anx-when-notes {
   margin-top: 0;
-}
-
-/* Portal hero (bottle in hand with evidence callouts): the arm comes in from the right edge of
-   the screen. The frame runs past the container to the screen's right edge (same bleed as the
-   home hero) and the picture is pinned to its bottom-right corner, so the cut end of the arm
-   sits exactly on the screen edge. The whole picture always stays in view (contain). */
-.cx-img-wrapper--pro img {
-  object-position: bottom right !important;
-}
-
-@media (min-width: 992px) {
-  .cx-img-wrapper.cx-img-wrapper--pro {
-    width: calc(100% + var(--cx-hero-bleed));
-    max-width: none;
-    margin-right: calc(-1 * var(--cx-hero-bleed));
-  }
-}
-
-/* Phones and tablets: full screen width, arm still entering from the right edge */
-@media (max-width: 991.98px) {
-  .cx-img-wrapper.cx-img-wrapper--pro {
-    /* The column centres it; the 16px margin keeps the left-hand callouts off the screen
-       edge while the right side still meets the edge */
-    width: calc(100vw - 16px);
-    max-width: none;
-    flex-shrink: 0;
-    margin: 0 -8px 0 8px;
-  }
 }
 
 /* For Psychiatrists, How to Administer: seven steps on two rows of four; step 5 (long) spans

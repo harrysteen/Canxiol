@@ -4,7 +4,7 @@ import Link from 'next/link';
 import AnimatedGradientBg from '../AnimatedGradientBg';
 import { useOpenPsychiatristInquiry } from '../PsychiatristInquiryProvider';
 
-// "Heal The way You Feel" hero with the bottle-in-hand photo (with clinical evidence callouts) — the earlier home hero,
+// "Heal The way You Feel" hero with the bottle-in-hand photo — the earlier home hero,
 // now shown in the pharmacist portal. The 4-column info bar sits below it (pinned).
 export default function ProHero({ role }) {
   const openInquiry = useOpenPsychiatristInquiry();
@@ -47,8 +47,8 @@ export default function ProHero({ role }) {
             <div className="col-12 col-lg-6 col-xl-6 cx-hero-img-col">
               <div className="cx-img-wrapper cx-img-wrapper--pro">
                 <Image
-                  src="/images/hero-bottle-hand-evidence.png"
-                  alt="Canxiol Cannabidiol Oral Solution 150 mg/mL held in hand, with its clinical evidence, emerging research and pharmacokinetic profile"
+                  src="/images/canxiol_bottle_hand.png"
+                  alt="Canxiol Cannabidiol Oral Solution 150mg/mL held in hand"
                   fill
                   priority
                   sizes="(max-width: 576px) 100vw, (max-width: 992px) 500px, 680px"
